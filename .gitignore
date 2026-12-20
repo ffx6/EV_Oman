@@ -52,3 +52,4 @@ data/processed/*_backup.geojson
 # Temporary backup files
 *.bak
 *_backup.html
+staticfiles/
