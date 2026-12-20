@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}EV Oman | Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <span class="eyebrow">
+        SUSTAINABLE MOBILITY | OMAN
+    </span>
+
+    <h1>Powering Oman's Electric Future.</h1>
+
+    <p>
+        A GIS-based decision support system for identifying
+        suitable locations for electric vehicle charging
+        stations at existing petrol stations in Oman.
+    </p>
+
+    {% if user.is_authenticated %}
+        <a class="btn btn-light"
+           href="{% url 'dashboard' %}">
+            Explore Dashboard
+        </a>
+    {% else %}
+        <a class="btn btn-light"
+           href="{% url 'register' %}">
+            Get Started
+        </a>
+        <a class="btn" href="{% url 'login' %}">
+            Login
+        </a>
+    {% endif %}
+</section>
+
+<section class="container">
+    <h2>Our Approach</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Geographic Analysis</h3>
+            <p>
+                Evaluate existing petrol stations using
+                geographic and infrastructure data.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Suitability Assessment</h3>
+            <p>
+                Assess road accessibility, population
+                context and existing charger coverage.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Sustainable Development</h3>
+            <p>
+                Support informed planning of electric
+                vehicle charging infrastructure in Oman.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

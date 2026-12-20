@@ -1,0 +1,162 @@
+
+{% extends "base.html" %}
+
+{% block title %}EV Oman Charging Ticket{% endblock %}
+
+{% block content %}
+<style>
+.ticket-page {
+    max-width: 760px;
+    margin: 35px auto;
+    padding: 16px;
+}
+.ticket {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,.09);
+    border: 1px solid #dce8e2;
+    color: #153e35;
+}
+.ticket-header {
+    background: #103d35;
+    color: white;
+    padding: 28px;
+}
+.ticket-header h1 { margin: 8px 0; }
+.ticket-body { padding: 28px; }
+.ticket-code {
+    background: #eff8f3;
+    border: 1px dashed #15966c;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 24px;
+}
+.ticket-code strong {
+    display: block;
+    font-size: 25px;
+    letter-spacing: 2px;
+    overflow-wrap: anywhere;
+}
+.ticket-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+.ticket-field {
+    padding: 13px;
+    background: #f5f8f6;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+.ticket-field small {
+    display: block;
+    color: #687b72;
+    margin-bottom: 6px;
+}
+.ticket-field strong { font-size: 16px; }
+.ticket-status {
+    color: #08784f;
+    font-weight: bold;
+}
+.ticket-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+.ticket-button {
+    border: 0;
+    background: #103d35;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+    text-decoration: none;
+}
+@media(max-width:500px) {
+    .ticket-grid { grid-template-columns: 1fr; }
+    .ticket-body,.ticket-header { padding: 20px; }
+    .ticket-actions { flex-direction: column; }
+}
+@media print {
+    body * { visibility: hidden; }
+    .ticket, .ticket * { visibility: visible; }
+    .ticket {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+    }
+    .ticket-actions { display: none; }
+}
+</style>
+
+<div class="ticket-page">
+  <div class="ticket">
+    <div class="ticket-header">
+      <h2>⚡ EV OMAN</h2>
+      <h1>CHARGING PASS</h1>
+      <p>Smart Charging Reservation</p>
+    </div>
+
+    <div class="ticket-body">
+      <div class="ticket-code">
+        <small>UNIQUE BOOKING REFERENCE</small>
+        <strong>{{ booking.booking_code }}</strong>
+        <span class="ticket-status">{{ booking.get_status_display }}</span>
+      </div>
+
+      <h2>{{ booking.station.station_name }}</h2>
+
+      <div class="ticket-grid">
+        <div class="ticket-field">
+          <small>Customer</small>
+          <strong>{{ booking.user.get_full_name|default:booking.user.username }}</strong>
+        </div>
+
+        <div class="ticket-field">
+          <small>Station ID</small>
+          <strong>{{ booking.station.station_id }}</strong>
+        </div>
+
+        <div class="ticket-field">
+          <small>Arrival Date</small>
+          <strong>{{ booking.start_time|date:"d M Y" }}</strong>
+        </div>
+
+        <div class="ticket-field">
+          <small>Arrival Time</small>
+          <strong>{{ booking.start_time|date:"h:i A" }}</strong>
+        </div>
+
+        <div class="ticket-field">
+          <small>End Time</small>
+          <strong>{{ booking.end_time|date:"h:i A" }}</strong>
+        </div>
+
+        <div class="ticket-field">
+          <small>Booking Created</small>
+          <strong>{{ booking.created_at|date:"d M Y, h:i A" }}</strong>
+        </div>
+      </div>
+
+      <p style="margin-top:22px;color:#687b72;font-size:13px;">
+        Please present this booking reference when you arrive.
+        This is a demonstration reservation and is not connected
+        to live charging equipment.
+      </p>
+
+      <div class="ticket-actions">
+        <button class="ticket-button" onclick="window.print()">
+          Print / Save as PDF
+        </button>
+        <a class="ticket-button" href="{% url 'dashboard' %}">
+          Back to Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

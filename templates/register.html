@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}EV Oman | Register{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card auth-card">
+        <h2>Create Your Account</h2>
+        <p>Join the EV Oman platform.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <p class="helptext">
+                Your account details and activity timestamps
+                are stored for authentication and system
+                administration.
+            </p>
+
+            <button class="btn" type="submit">
+                Create Account
+            </button>
+        </form>
+
+        <p>
+            Already registered?
+            <a href="{% url 'login' %}">Sign In</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

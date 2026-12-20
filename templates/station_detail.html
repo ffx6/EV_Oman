@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}{{ station.station_name }} | EV Oman{% endblock %}
+
+{% block content %}
+<style>
+.detail-wrap{max-width:1050px;margin:30px auto;padding:0 16px;color:#153e35}
+.detail-card{background:#fff;border:1px solid #dce8e2;border-radius:16px;padding:24px;margin-bottom:18px;box-shadow:0 4px 16px rgba(15,60,48,.04)}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.detail-item{background:#f3f8f5;padding:16px;border-radius:12px;overflow-wrap:anywhere}
+.detail-label{display:block;color:#64766e;font-size:13px;margin-bottom:7px}
+.detail-value{font-size:20px;font-weight:700}
+.detail-score{font-size:42px;color:#13845f;font-weight:800}
+.detail-bar{height:10px;background:#e4eee8;border-radius:10px;overflow:hidden;margin-top:10px}
+.detail-fill{height:100%;background:#15966c;border-radius:10px}
+.detail-link{display:inline-block;background:#123d35;color:white;text-decoration:none;padding:11px 17px;border-radius:9px;margin:5px 8px 5px 0}
+.detail-back{color:#13845f;text-decoration:none;font-weight:700}
+@media(max-width:600px){.detail-card{padding:17px}.detail-score{font-size:34px}}
+</style>
+
+<div class="detail-wrap">
+  <p><a class="detail-back" href="{% url 'dashboard' %}">← Back to Dashboard</a></p>
+
+  <section class="detail-card">
+    <span class="detail-label">PETROL STATION · RANK #{{ station.rank }}</span>
+    <h1>{{ station.station_name }}</h1>
+    <div class="detail-score">{{ station.suitability_score|floatformat:2 }}<small style="font-size:17px"> / 100</small></div>
+    <strong>{{ station.suitability_class }} Suitability</strong>
+  </section>
+
+  <section class="detail-card">
+    <h2>Location Information</h2>
+    <div class="detail-grid">
+      <div class="detail-item"><span class="detail-label">Station ID</span><span class="detail-value">{{ station.station_id }}</span></div>
+      <div class="detail-item"><span class="detail-label">Latitude</span><span class="detail-value">{{ station.latitude|floatformat:6 }}</span></div>
+      <div class="detail-item"><span class="detail-label">Longitude</span><span class="detail-value">{{ station.longitude|floatformat:6 }}</span></div>
+    </div>
+    <p>
+      <a class="detail-link" target="_blank" rel="noopener" href="https://www.google.com/maps?q={{ station.latitude }},{{ station.longitude }}">Open in Google Maps</a>
+    </p>
+  </section>
+
+  <section class="detail-card">
+    <h2>Suitability Assessment</h2>
+    <div class="detail-grid">
+      <div class="detail-item">
+        <span class="detail-label">Road Accessibility · 35% model weight</span>
+        <span class="detail-value">{{ station.road_score_percent }}%</span>
+        <div class="detail-bar"><div class="detail-fill" style="width:{{ station.road_score_percent }}%"></div></div>
+        <p>Distance to road: {{ station.road_distance_m|floatformat:2 }} m</p>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Population Context · 40% model weight</span>
+        <span class="detail-value">{{ station.population_score_percent }}%</span>
+        <div class="detail-bar"><div class="detail-fill" style="width:{{ station.population_score_percent }}%"></div></div>
+        <p>Population within 5 km: {{ station.population_5km|floatformat:0 }}</p>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label">Charger Coverage Gap · 25% model weight</span>
+        <span class="detail-value">{{ station.charger_gap_score_percent }}%</span>
+        <div class="detail-bar"><div class="detail-fill" style="width:{{ station.charger_gap_score_percent }}%"></div></div>
+        <p>Distance to nearest recorded charger: {{ station.charger_distance_m|floatformat:2 }} m</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-card">
+    <h2>Assessment Notes</h2>
+    <p>This score is based on the project's weighted GIS suitability model.</p>
+    <p>Road accessibility contributes 35%, population context 40%, and charger coverage gap 25%.</p>
+    <p>These results are preliminary site-selection indicators. They do not confirm live charger availability or final construction approval.</p>
+  </section>
+
+  <section class="detail-card" id="booking">
+    <h2>⚡ Book Your Charging Slot</h2>
+    <p>Reserve your preferred arrival time before visiting this station.</p>
+
+    {% if messages %}
+      {% for message in messages %}
+        <p style="padding:12px;border-radius:8px;background:#e5f7ed;color:#12633f;">
+          {{ message }}
+        </p>
+      {% endfor %}
+    {% endif %}
+
+    {% if booking_error %}
+      <p style="padding:12px;border-radius:8px;background:#fdeaea;color:#a12626;">
+        {{ booking_error }}
+      </p>
+    {% endif %}
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <label for="start_time">Arrival date and time</label>
+      <input
+        type="datetime-local"
+        id="start_time"
+        name="start_time"
+        required
+        style="display:block;width:100%;padding:12px;margin:10px 0 18px;border:1px solid #dce8e2;border-radius:9px;"
+      >
+
+      <label for="duration">Charging duration</label>
+      <select
+        id="duration"
+        name="duration"
+        style="display:block;width:100%;padding:12px;margin:10px 0 18px;border:1px solid #dce8e2;border-radius:9px;"
+      >
+        <option value="30">30 minutes</option>
+        <option value="60">60 minutes</option>
+        <option value="90">90 minutes</option>
+      </select>
+
+      <button
+        type="submit"
+        style="width:100%;padding:14px;background:#123d35;color:white;border:0;border-radius:9px;font-size:16px;font-weight:700;cursor:pointer;"
+      >
+        Confirm Charging Reservation
+      </button>
+    </form>
+
+    <p style="font-size:12px;color:#64766e;margin-top:12px;">
+      Demo reservation system. Availability is simulated and not connected
+      to live charging equipment.
+    </p>
+  </section>
+</div>
+{% endblock %}

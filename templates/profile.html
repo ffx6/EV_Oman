@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}EV Oman | Profile{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <h2>My Profile</h2>
+        <p>Your EV Oman account information.</p>
+
+        <div class="profile-row">
+            <strong>User ID:</strong> {{ user.id }}
+        </div>
+
+        <div class="profile-row">
+            <strong>Full Name:</strong>
+            {{ user.get_full_name|default:"Not provided" }}
+        </div>
+
+        <div class="profile-row">
+            <strong>Username:</strong> {{ user.username }}
+        </div>
+
+        <div class="profile-row">
+            <strong>Email:</strong> {{ user.email }}
+        </div>
+
+        <div class="profile-row">
+            <strong>Account Type:</strong>
+            {% if user.is_staff %}
+                Administrator
+            {% else %}
+                Registered User
+            {% endif %}
+        </div>
+
+        <div class="profile-row">
+            <strong>Registration Date:</strong>
+            {{ user.date_joined|date:"d F Y" }}
+        </div>
+
+        <div class="profile-row">
+            <strong>Registration Time:</strong>
+            {{ user.date_joined|date:"H:i:s" }}
+            (Oman Time)
+        </div>
+
+        <div class="profile-row">
+            <strong>Last Login:</strong>
+            {{ user.last_login|date:"d F Y - H:i:s" }}
+        </div>
+
+        <div class="profile-row">
+            <strong>Account Status:</strong>
+            {% if user.is_active %}Active{% else %}Inactive{% endif %}
+        </div>
+
+        <a class="btn" href="{% url 'dashboard' %}">
+            Back to Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}

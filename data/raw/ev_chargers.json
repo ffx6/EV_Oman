@@ -1,0 +1,895 @@
+[
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T11:39:00Z",
+    "ID": 312751,
+    "UUID": "BF59EBC7-985B-4B3F-A69D-246D36963096",
+    "DataProviderID": 1,
+    "OperatorID": 3392,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313140,
+      "Title": "Oman Oil Service Station - Falaj Al Qabayl New EVO",
+      "AddressLine1": "Sohar - Al Buraimi RD",
+      "CountryID": 169,
+      "Latitude": 24.414327847883243,
+      "Longitude": 56.60003404868641,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602563,
+        "ConnectionTypeID": 0,
+        "Reference": "CCS2",
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 120,
+        "CurrentTypeID": 30,
+        "Quantity": 2,
+        "Comments": "Requires EVO Oman app"
+      }
+    ],
+    "NumberOfPoints": 2,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T11:39:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-21T11:37:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T11:39:00Z",
+    "ID": 312750,
+    "UUID": "0608F0B7-311E-473C-84A7-7ACB26206C72",
+    "DataProviderID": 1,
+    "OperatorID": 3392,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313139,
+      "Title": "Shell Service Station - South Saada",
+      "AddressLine1": "Al Sultan Taymour ST",
+      "CountryID": 169,
+      "Latitude": 17.055647528106704,
+      "Longitude": 54.165706800172046,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602562,
+        "ConnectionTypeID": 0,
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 180,
+        "CurrentTypeID": 30,
+        "Quantity": 2
+      }
+    ],
+    "NumberOfPoints": 2,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T11:39:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-21T11:34:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T11:34:00Z",
+    "ID": 312749,
+    "UUID": "3F370044-54E4-4E4D-BD82-23F6A5D5F263",
+    "DataProviderID": 1,
+    "OperatorID": 3392,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313138,
+      "Title": "Oman Oil Service Station - Al Saada New EVO",
+      "AddressLine1": "Abu Bakr Al Siddiq ST",
+      "CountryID": 169,
+      "Latitude": 17.049308955911684,
+      "Longitude": 54.165693637276036,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602561,
+        "ConnectionTypeID": 0,
+        "Reference": "CCS2 ( The one on the left is faster)",
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 120,
+        "CurrentTypeID": 30,
+        "Quantity": 2,
+        "Comments": "Requires EVO Oman app"
+      }
+    ],
+    "NumberOfPoints": 2,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T11:34:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-21T11:32:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T11:29:00Z",
+    "ID": 312748,
+    "UUID": "41C6974E-A4FF-42E7-A34C-B7F469C7090D",
+    "DataProviderID": 1,
+    "OperatorID": 3392,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313137,
+      "Title": "Oman Oil Service Station - Iteen EVO",
+      "AddressLine1": "Iteen Road",
+      "CountryID": 169,
+      "Latitude": 17.043544952492894,
+      "Longitude": 54.06274880325759,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602560,
+        "ConnectionTypeID": 0,
+        "Reference": "CCS2",
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 120,
+        "CurrentTypeID": 30,
+        "Quantity": 2,
+        "Comments": "Needs EVO Oman app"
+      }
+    ],
+    "NumberOfPoints": 2,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T11:29:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-21T11:27:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T11:29:00Z",
+    "ID": 312747,
+    "UUID": "B083DA89-BA7E-478F-964B-A5DCC2906902",
+    "DataProviderID": 1,
+    "OperatorID": 3392,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313136,
+      "Title": "Oman Oil Service Station - Saih Al Khayrat EVO",
+      "AddressLine1": "Nizwa - Salalah Road",
+      "CountryID": 169,
+      "Latitude": 18.258178078474685,
+      "Longitude": 54.05769004418141,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602559,
+        "ConnectionTypeID": 0,
+        "Reference": "Type 2",
+        "StatusTypeID": 50,
+        "LevelID": 2,
+        "PowerKW": 22,
+        "CurrentTypeID": 20,
+        "Quantity": 2,
+        "Comments": "Needs EVO Oman app"
+      }
+    ],
+    "NumberOfPoints": 2,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T11:29:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-21T11:25:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T11:24:00Z",
+    "ID": 312746,
+    "UUID": "D94A4CA9-4785-4ADB-B316-7A051844AC46",
+    "DataProviderID": 1,
+    "OperatorID": 3392,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313135,
+      "Title": "Oman Oil Service Station - Maqshin",
+      "AddressLine1": "Nizwa - Salalah Road",
+      "CountryID": 169,
+      "Latitude": 19.56320752625436,
+      "Longitude": 54.89549986848587,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602558,
+        "ConnectionTypeID": 0,
+        "Reference": "CSS2",
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 120,
+        "CurrentTypeID": 30,
+        "Quantity": 2,
+        "Comments": "Needs EVO Oman app"
+      }
+    ],
+    "NumberOfPoints": 2,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T11:24:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-21T11:19:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T11:19:00Z",
+    "ID": 312745,
+    "UUID": "D581121F-7BD9-49C2-BBE7-5C271966505A",
+    "DataProviderID": 1,
+    "OperatorID": 3392,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313134,
+      "Title": "Oman Oil Service Station - Haima",
+      "AddressLine1": "Nizwa - Salalah Road",
+      "CountryID": 169,
+      "Latitude": 19.949735206095724,
+      "Longitude": 56.250006854780736,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602557,
+        "ConnectionTypeID": 0,
+        "Reference": "CCS2",
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 120,
+        "CurrentTypeID": 30,
+        "Quantity": 2,
+        "Comments": "Needs EVO Oman App"
+      }
+    ],
+    "NumberOfPoints": 2,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T11:19:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-21T11:17:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T11:19:00Z",
+    "ID": 312744,
+    "UUID": "E994A0B7-5C3B-423B-9742-98C5F074A47C",
+    "DataProviderID": 1,
+    "OperatorID": 3392,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313133,
+      "Title": "Shell Service Station - Haim",
+      "AddressLine1": "Haima - Duqm RD",
+      "CountryID": 169,
+      "Latitude": 19.956789407015137,
+      "Longitude": 56.2756697031507,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602556,
+        "ConnectionTypeID": 0,
+        "Reference": "CCS2",
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 180,
+        "CurrentTypeID": 30,
+        "Quantity": 2,
+        "Comments": "Plug and Play"
+      }
+    ],
+    "NumberOfPoints": 2,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T11:19:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-21T11:16:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T11:19:00Z",
+    "ID": 312743,
+    "UUID": "5026E5FD-AF2C-46EE-91F8-CDE70295C4C7",
+    "DataProviderID": 1,
+    "OperatorID": 3392,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313132,
+      "Title": "Oman Oil - Al Ghabah Resthouse",
+      "AddressLine1": "Nizwa - Salalah Road",
+      "CountryID": 169,
+      "Latitude": 21.380339657235268,
+      "Longitude": 57.25329892285595,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602555,
+        "ConnectionTypeID": 0,
+        "Reference": "CCS2",
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 120,
+        "CurrentTypeID": 30,
+        "Quantity": 2,
+        "Comments": "Needs EVO Oman app"
+      }
+    ],
+    "NumberOfPoints": 2,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T11:19:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-21T11:14:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T11:09:00Z",
+    "ID": 312742,
+    "UUID": "5F7CE85A-D7E1-4491-ACAF-393409DBDB64",
+    "DataProviderID": 1,
+    "OperatorID": 3392,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313131,
+      "Title": "Oman Oil Service Station - Manah Izz EVO",
+      "AddressLine1": "Sultan Said Bin Taimour Street",
+      "AddressLine2": "",
+      "Town": "Manah",
+      "CountryID": 169,
+      "Latitude": 22.652723559755472,
+      "Longitude": 57.55409454768824,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602554,
+        "ConnectionTypeID": 0,
+        "Reference": "CCS2",
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 120,
+        "CurrentTypeID": 30,
+        "Quantity": 2,
+        "Comments": "Needs EVO Oman app"
+      }
+    ],
+    "NumberOfPoints": 2,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T11:09:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-21T11:08:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T10:59:00Z",
+    "ID": 312741,
+    "UUID": "D37AE110-5F67-4698-AB0B-37A51083397C",
+    "DataProviderID": 1,
+    "OperatorID": 3392,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313130,
+      "Title": "Shell Service Station  - Old Airport",
+      "AddressLine1": "Sultan Qaboos HWY",
+      "CountryID": 169,
+      "Latitude": 23.585904882591308,
+      "Longitude": 58.28570021831206,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602553,
+        "ConnectionTypeID": 0,
+        "Reference": "CCS2",
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 180,
+        "CurrentTypeID": 30,
+        "Quantity": 2,
+        "Comments": "Plug and Play"
+      }
+    ],
+    "NumberOfPoints": 2,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T10:59:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-21T10:58:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T10:59:00Z",
+    "ID": 312740,
+    "UUID": "0CC6B7A9-C03C-4309-AEE5-80A7328FA2A8",
+    "DataProviderID": 1,
+    "OperatorID": 3392,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313129,
+      "Title": "Oman Oil Service Station - Sur al Bar Modern",
+      "AddressLine1": "Bar Buwaira Road",
+      "Town": "Sur",
+      "CountryID": 169,
+      "Latitude": 22.592084338991114,
+      "Longitude": 59.47921973074665,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602552,
+        "ConnectionTypeID": 0,
+        "Reference": "CCS2",
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 180,
+        "CurrentTypeID": 30,
+        "Quantity": 2,
+        "Comments": "Needs EVO Oman App"
+      }
+    ],
+    "NumberOfPoints": 2,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T10:59:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-21T10:54:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T10:54:00Z",
+    "ID": 312739,
+    "UUID": "6509E941-69B3-487D-91E9-4692B2FA7CDD",
+    "DataProviderID": 1,
+    "OperatorID": 3392,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313128,
+      "Title": "Shell Service Station - Al Qurum",
+      "AddressLine1": "AL Qurum ST",
+      "Town": "Al Qurum",
+      "StateOrProvince": "Muscat",
+      "CountryID": 169,
+      "Latitude": 23.607286937508604,
+      "Longitude": 58.49050498780633,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602551,
+        "ConnectionTypeID": 0,
+        "Reference": "CCS2",
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 180,
+        "CurrentTypeID": 30,
+        "Quantity": 2,
+        "Comments": "Plug and Play"
+      }
+    ],
+    "NumberOfPoints": 2,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T10:54:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-21T10:49:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T10:49:00Z",
+    "ID": 312738,
+    "UUID": "E27D62C7-CAF4-415E-9467-463BA360EA66",
+    "DataProviderID": 1,
+    "OperatorID": 1,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313127,
+      "Title": "Oman Oil Service Station - Rusyail EVO",
+      "AddressLine1": "Muscat Express way",
+      "Town": "Muscat",
+      "CountryID": 169,
+      "Latitude": 23.559999930969354,
+      "Longitude": 58.21718896006223,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602549,
+        "ConnectionTypeID": 0,
+        "Reference": "CCS2",
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 50,
+        "CurrentTypeID": 30,
+        "Quantity": 1,
+        "Comments": "Plug and Play"
+      },
+      {
+        "ID": 602550,
+        "ConnectionTypeID": 0,
+        "Reference": "Chademo",
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 50,
+        "CurrentTypeID": 30,
+        "Quantity": 1,
+        "Comments": "Plug and Play"
+      }
+    ],
+    "NumberOfPoints": 2,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T10:49:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-21T10:47:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T10:49:00Z",
+    "ID": 312737,
+    "UUID": "D8786E75-6F4C-45EC-B78F-B0FC49A7F5F7",
+    "DataProviderID": 1,
+    "OperatorID": 1,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313126,
+      "Title": " Oman Oil Service Station - SQUare EVO Oman",
+      "AddressLine1": "Al Khoudh Street",
+      "CountryID": 169,
+      "Latitude": 23.58526679099201,
+      "Longitude": 58.14724068441791,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602547,
+        "ConnectionTypeID": 0,
+        "Reference": "Type 2",
+        "StatusTypeID": 50,
+        "LevelID": 2,
+        "PowerKW": 22,
+        "CurrentTypeID": 20,
+        "Quantity": 4,
+        "Comments": "Needs EVO Oman app "
+      },
+      {
+        "ID": 602548,
+        "ConnectionTypeID": 0,
+        "Reference": "CCS2",
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 50,
+        "CurrentTypeID": 30,
+        "Quantity": 1,
+        "Comments": "Needs EVO Oman App"
+      }
+    ],
+    "NumberOfPoints": 5,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T10:49:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-21T10:45:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T10:44:00Z",
+    "ID": 312736,
+    "UUID": "4D39DCD3-8608-41C4-94FB-D96C9F775AE8",
+    "DataProviderID": 1,
+    "OperatorID": 1,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313125,
+      "Title": "Oman Oil Petrol Station - Mazoun Roundabout EVO Charger",
+      "AddressLine1": "Mazoun Street",
+      "AddressLine2": "Al Khoudh street",
+      "Town": "Al Khoudh",
+      "StateOrProvince": "Al Seeb",
+      "Postcode": "115",
+      "CountryID": 169,
+      "Latitude": 23.616868141796076,
+      "Longitude": 58.18195339686005,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602546,
+        "ConnectionTypeID": 0,
+        "Reference": "Type 2",
+        "StatusTypeID": 50,
+        "LevelID": 2,
+        "PowerKW": 22,
+        "CurrentTypeID": 20,
+        "Quantity": 2,
+        "Comments": "Needs EVO Oman app to activate "
+      }
+    ],
+    "NumberOfPoints": 2,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T10:44:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-21T10:42:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T06:44:00Z",
+    "ID": 312677,
+    "UUID": "985EEEB1-5E7E-494A-8313-BA1591B3FB63",
+    "DataProviderID": 1,
+    "OperatorID": 1,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313066,
+      "Title": "Crowne Plaza Sohar, Sohar",
+      "AddressLine1": "Sohar Al Buraimi Road",
+      "Town": "Sohar",
+      "StateOrProvince": "Al Batinah",
+      "CountryID": 169,
+      "Latitude": 24.408924603002077,
+      "Longitude": 56.59014967974372,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602415,
+        "ConnectionTypeID": 0,
+        "StatusTypeID": 50,
+        "LevelID": 2,
+        "PowerKW": 22,
+        "CurrentTypeID": 20,
+        "Quantity": 2,
+        "Comments": "Needs EVO Oman app to activate"
+      }
+    ],
+    "NumberOfPoints": 2,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T06:44:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-18T06:26:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T15:44:00Z",
+    "ID": 312676,
+    "UUID": "0A61BAA4-7E05-4DE6-9A7E-DEEC430ADC51",
+    "DataProviderID": 1,
+    "OperatorID": 3392,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313065,
+      "Title": "Shell Liwa, Oman",
+      "AddressLine1": "Batinah Expressway",
+      "StateOrProvince": "Liwa",
+      "CountryID": 169,
+      "Latitude": 24.502864209505205,
+      "Longitude": 56.50550379615697,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602414,
+        "ConnectionTypeID": 0,
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 180,
+        "CurrentTypeID": 30,
+        "Quantity": 2,
+        "Comments": "CCS2"
+      }
+    ],
+    "NumberOfPoints": 2,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T15:44:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-18T06:23:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T06:44:00Z",
+    "ID": 312675,
+    "UUID": "3AB7F04C-7268-4C7A-999A-42E39C780CD7",
+    "DataProviderID": 1,
+    "OperatorID": 3392,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313064,
+      "Title": "Shell Saham, Oman",
+      "AddressLine1": "Batinah Expressway",
+      "StateOrProvince": "Saham",
+      "CountryID": 169,
+      "Latitude": 24.00312928950278,
+      "Longitude": 56.795222061408026,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602413,
+        "ConnectionTypeID": 0,
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 180,
+        "CurrentTypeID": 30,
+        "Quantity": 1,
+        "Comments": "CCS2 , two plugs"
+      },
+      {
+        "ID": 602685,
+        "ConnectionTypeID": 0,
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 180,
+        "CurrentTypeID": 30,
+        "Quantity": 1
+      }
+    ],
+    "NumberOfPoints": 2,
+    "GeneralComments": "Plug and play",
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T06:44:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-18T06:20:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T06:44:00Z",
+    "ID": 312674,
+    "UUID": "519C2295-042B-4B63-B638-E71DA7EBA33D",
+    "DataProviderID": 1,
+    "OperatorID": 3392,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313063,
+      "Title": "Twin Hoor, Saham, Oman",
+      "AddressLine1": "Batinah Expressway",
+      "Town": "Saham",
+      "StateOrProvince": "Al Batinah",
+      "CountryID": 169,
+      "Latitude": 23.71035158326775,
+      "Longitude": 57.2383795385241,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602412,
+        "ConnectionTypeID": 0,
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 180,
+        "CurrentTypeID": 30,
+        "Quantity": 1
+      },
+      {
+        "ID": 602686,
+        "ConnectionTypeID": 0,
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 180,
+        "CurrentTypeID": 30,
+        "Quantity": 1
+      }
+    ],
+    "NumberOfPoints": 2,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T06:44:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-18T06:17:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T15:44:00Z",
+    "ID": 312673,
+    "UUID": "9F80762D-C5DD-4384-87C0-A09E51C273A3",
+    "DataProviderID": 1,
+    "OperatorID": 3392,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313062,
+      "Title": "Hoor Shell petrol station, Saham",
+      "AddressLine1": "Batinah Expressway",
+      "Town": "Saham",
+      "StateOrProvince": "Batinah",
+      "CountryID": 169,
+      "Latitude": 23.709473151460656,
+      "Longitude": 57.24335997024491,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602411,
+        "ConnectionTypeID": 0,
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 180,
+        "CurrentTypeID": 30,
+        "Quantity": 2,
+        "Comments": "CCS2 180kws"
+      }
+    ],
+    "NumberOfPoints": 2,
+    "GeneralComments": "Plug and Play",
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T15:44:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-18T06:00:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2025-05-24T11:39:00Z",
+    "ID": 312672,
+    "UUID": "A54AC0BC-75A9-4399-841E-20044C51CBB5",
+    "DataProviderID": 1,
+    "OperatorID": 1,
+    "UsageTypeID": 1,
+    "UsageCost": "Free",
+    "AddressInfo": {
+      "ID": 313061,
+      "Title": "Halban Oman Oil Service Station, EVO OMAN",
+      "AddressLine1": "Batinah Expressway",
+      "Town": "Halban",
+      "StateOrProvince": "Al Batinah",
+      "CountryID": 169,
+      "Latitude": 23.63208477821874,
+      "Longitude": 58.054015615141594,
+      "ContactTelephone1": "98564918",
+      "AccessComments": "Note that the charger uses 800 volt architecture, you will only get the full 180kw if your cars battery supports 800 volts, if not you will half the speed.",
+      "RelatedURL": "https://evo.om",
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 602410,
+        "ConnectionTypeID": 0,
+        "Reference": "CCS2",
+        "StatusTypeID": 50,
+        "LevelID": 3,
+        "PowerKW": 180,
+        "CurrentTypeID": 30,
+        "Quantity": 2
+      }
+    ],
+    "NumberOfPoints": 2,
+    "GeneralComments": "Needs EVO Oman app to activate ",
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2025-05-24T11:39:00Z",
+    "DataQualityLevel": 1,
+    "DateCreated": "2025-05-18T05:53:00Z",
+    "SubmissionStatusTypeID": 200
+  }
+]

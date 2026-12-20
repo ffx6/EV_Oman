@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}EV Oman | Dashboard{% endblock %}
+{% block content %}
+<style>
+.ev-wrap{max-width:1250px;margin:28px auto;padding:0 16px;color:#153e35}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.ev-card{background:#fff;border:1px solid #dce8e2;border-radius:15px;padding:22px;margin-bottom:18px;color:#153e35;box-shadow:0 4px 16px rgba(15,60,48,.035)}
+.ev-number{font-size:34px;font-weight:750;color:#13845f;margin:8px 0}
+.ev-table{width:100%;border-collapse:collapse}
+.ev-table th,.ev-table td{padding:13px;text-align:left;border-bottom:1px solid #dce8e2}
+.ev-table th{background:#123d35;color:white;white-space:nowrap}
+.ev-bar{height:10px;max-width:100%;background:#15966c;border-radius:8px;margin:8px 0 16px}
+.ev-status{min-height:24px;color:#52675e;font-size:14px;margin:12px 0}
+.ev-compare-btn{display:inline-block;margin-top:12px;padding:9px 13px;border:0;border-radius:8px;background:#e6f3ed;color:#126044;font-weight:700;cursor:pointer}
+.ev-compare-btn.selected{background:#123d35;color:white}
+#ev-compare-panel{margin-top:18px}
+#ev-compare-table th:first-child{min-width:170px}
+#ev-compare-table td{text-align:center;min-width:125px}
+
+.ev-map{width:100%;height:min(68vh,620px);min-height:360px;border:0;border-radius:12px}@media(max-width:700px){.ev-map{height:55vh;min-height:300px}}
+</style>
+
+<div class="ev-wrap">
+  <h1>EV Oman Decision Support Dashboard</h1>
+  <p>GIS-Based Electric Vehicle Charging Site Selection</p>
+
+  <div class="ev-grid">
+    <section class="ev-card"><h3>Petrol Stations</h3><div class="ev-number">{{ total_stations }}</div>Candidate locations</section>
+    <section class="ev-card"><h3>EV Charging Stations</h3><div class="ev-number">{{ total_chargers }}</div>Recorded charging locations</section>
+    <section class="ev-card"><h3>High Suitability</h3><div class="ev-number">{{ high_count }}</div>Priority candidate locations</section>
+    <section class="ev-card"><h3>Highest Score</h3><div class="ev-number">{{ max_score }}</div>Out of 100</section>
+  </div>
+
+  <section class="ev-card" id="area-search">
+    <h2>Find the Best Stations in Your Area</h2>
+    <p>Search an Omani area to compare candidate petrol stations within a selected radius.</p>
+    <div class="ev-search-controls">
+      <input id="ev-area-query" type="search" placeholder="Enter area, e.g. Al Khoudh" autocomplete="off">
+      <select id="ev-area-radius" aria-label="Search radius">
+        <option value="2">2 km radius</option><option value="5">5 km radius</option>
+        <option value="10" selected>10 km radius</option><option value="15">15 km radius</option>
+      </select>
+      <button id="ev-area-search-btn" type="button">Search area</button>
+    </div>
+    <p class="ev-status" id="ev-area-status" role="status" aria-live="polite"></p>
+    <div class="ev-table-wrap ev-scroll" id="ev-area-table-wrap" hidden>
+      <table class="ev-table" id="ev-area-results">
+        <thead><tr><th>Area Rank</th><th>Station</th><th>Suitability</th><th>Class</th><th>Distance from area centre</th><th>Road distance</th><th>Charger gap</th></tr></thead>
+        <tbody id="ev-area-results-body"></tbody>
+      </table>
+    </div>
+    <div class="ev-results-cards" id="ev-area-result-cards"></div>
+    <section class="ev-card" id="ev-compare-panel" hidden>
+      <h2>Station Comparison</h2>
+      <p id="ev-compare-status">Select up to 3 stations using Compare.</p>
+      <div class="ev-scroll">
+        <table class="ev-table" id="ev-compare-table"></table>
+      </div>
+    </section>
+    <small>Area matching uses a radius around the geocoded area centre, not official neighbourhood boundaries. Scores are GIS-based and do not indicate live charger availability.</small>
+  </section>
+
+  <section class="ev-card">
+    <h2>Interactive Suitability Map</h2>
+    <p>The detailed map loads only when requested to keep the dashboard fast.</p>
+    <div class="ev-map-shell" id="ev-map-shell">
+      <div class="ev-map-placeholder" id="ev-map-placeholder">
+        <p>Map preview is ready. Load the interactive map when you need it.</p>
+        <button class="ev-map-load" id="ev-map-load" type="button">Load interactive map</button>
+      </div>
+    </div>
+    <p><span style="color:#22a447">● High</span> | <span style="color:#eab308">● Moderate</span> | <span style="color:#f97316">● Low</span> | <span style="color:#dc2626">● Very Low</span> | <span style="color:#2563eb">● Existing EV Chargers</span></p>
+  </section>
+
+  <section class="ev-card">
+    <h2>Top 10 Recommended Locations</h2>
+    <div class="ev-scroll"><table class="ev-table">
+      <thead><tr><th>Rank</th><th>Station</th><th>Score</th><th>Suitability</th></tr></thead>
+      <tbody>{% for station in top_stations %}<tr>
+        <td>{{ station.rank }}</td><td><a href="{% url 'station_detail' station.station_id %}">{{ station.station_name }}</a></td>
+        <td>{{ station.suitability_score|floatformat:2 }}</td><td>{{ station.suitability_class }}</td>
+      </tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+
+  <section class="ev-card">
+    <h2>Suitability Classification</h2>
+    {% for category,count in classes.items %}
+      <strong>{{ category }} — {{ count }} stations</strong>
+      <div class="ev-bar" style="width:{% widthratio count total_stations 100 %}%"></div>
+    {% endfor %}
+  </section>
+
+  <section class="ev-card">
+    <h2>Weighted Assessment Model</h2>
+    <p>Road Accessibility: <strong>35%</strong></p>
+    <p>Population Context: <strong>40%</strong></p>
+    <p>Charger Coverage Gap: <strong>25%</strong></p>
+    <p>Results represent preliminary GIS-based suitability, not final construction approval.</p>
+    <p>Charging station coverage is limited to available source records.</p>
+    <p>Sources: OpenStreetMap, Open Charge Map, WorldPop and geoBoundaries.</p>
+  </section>
+</div>
+
+<script>
+(() => {
+  const button = document.getElementById('ev-area-search-btn');
+  const queryInput = document.getElementById('ev-area-query');
+  const radiusInput = document.getElementById('ev-area-radius');
+  const statusBox = document.getElementById('ev-area-status');
+  const tableWrap = document.getElementById('ev-area-table-wrap');
+  const tbody = document.getElementById('ev-area-results-body');
+  const cards = document.getElementById('ev-area-result-cards');
+  const comparePanel = document.getElementById('ev-compare-panel');
+  const compareTable = document.getElementById('ev-compare-table');
+  const compareStatus = document.getElementById('ev-compare-status');
+  const selectedForCompare = new Map();
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function renderComparison() {
+    const selected = [...selectedForCompare.values()];
+    comparePanel.hidden = selected.length === 0;
+    compareStatus.textContent = `${selected.length} of 3 stations selected. Select up to 3 stations.`;
+
+    if (!selected.length) {
+      compareTable.innerHTML = '';
+      return;
+    }
+
+    const rows = [
+      ['Station', s => escapeHTML(s.station_name)],
+      ['Suitability score', s => `${Number(s.suitability_score).toFixed(2)} / 100`],
+      ['Classification', s => escapeHTML(s.suitability_class)],
+      ['Road accessibility score', s => `${(Number(s.road_score)*100).toFixed(2)}%`],
+      ['Population context score', s => `${(Number(s.population_score)*100).toFixed(2)}%`],
+      ['Charger coverage gap score', s => `${(Number(s.charger_gap_score)*100).toFixed(2)}%`],
+      ['Road distance', s => `${Number(s.road_distance_m).toFixed(0)} m`],
+      ['Population within 5 km', s => Number(s.population_5km).toLocaleString()],
+      ['Nearest recorded charger', s => `${(Number(s.charger_distance_m)/1000).toFixed(2)} km`],
+      ['Distance from searched area', s => `${Number(s.distance).toFixed(2)} km`]
+    ];
+
+    compareTable.innerHTML =
+      '<thead><tr><th>Assessment</th>' +
+      selected.map(s => `<th>${escapeHTML(s.station_name)}</th>`).join('') +
+      '</tr></thead><tbody>' +
+      rows.map(([label, value]) =>
+        `<tr><th>${label}</th>${selected.map(s => `<td>${value(s)}</td>`).join('')}</tr>`
+      ).join('') +
+      '</tbody>';
+  }
+
+  let stationPromise = null;
+
+  const distanceKm = (lat1, lon1, lat2, lon2) => {
+    const rad = v => v * Math.PI / 180, R = 6371;
+    const dLat = rad(lat2-lat1), dLon = rad(lon2-lon1);
+    const a = Math.sin(dLat/2)**2 + Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
+    return 2*R*Math.asin(Math.sqrt(a));
+  };
+  function getStations() {
+    if (!stationPromise) {
+      stationPromise = fetch("{% url 'station_search_data' %}", {credentials:'same-origin'})
+        .then(r => { if (!r.ok) throw new Error('Could not load station data.'); return r.json(); })
+        .then(data => data.stations)
+        .catch(err => { stationPromise = null; throw err; });
+    }
+    return stationPromise;
+  }
+  async function geocode(query) {
+    const url = 'https://photon.komoot.io/api/?limit=1&lang=en&q=' + encodeURIComponent(query + ', Oman');
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Area search service is temporarily unavailable. Try again.');
+    const data = await response.json(), feature = data.features && data.features[0];
+    if (!feature) throw new Error('Area not found. Try another spelling or include the governorate.');
+    const p = feature.properties || {};
+    return {lat:feature.geometry.coordinates[1], lon:feature.geometry.coordinates[0],
+      label:[p.name,p.city,p.state].filter(Boolean).join(', ') || query};
+  }
+  const detailBase = "{% url 'station_detail' 'DETAIL_ID' %}";
+  const detailUrl = id => detailBase.replace('DETAIL_ID', encodeURIComponent(String(id)));
+  function renderResults(found) {
+    window.evCurrentStations = found;
+    selectedForCompare.clear();
+    renderComparison();
+    tbody.innerHTML = found.map((s,i) => `<tr><td>${i+1}</td><td><a href="${detailUrl(s.station_id)}">${escapeHTML(s.station_name)}</a></td>
+      <td><strong>${Number(s.suitability_score).toFixed(2)}/100</strong></td><td>${escapeHTML(s.suitability_class)}</td>
+      <td>${s.distance.toFixed(2)} km</td><td>${Number(s.road_distance_m).toFixed(0)} m</td>
+      <td>${(Number(s.charger_distance_m)/1000).toFixed(2)} km</td></tr>`).join('');
+    cards.innerHTML = found.map((s,i) => `<article class="ev-result-card"><h3>${i+1}. ${escapeHTML(s.station_name)}</h3>
+      <div class="ev-result-meta"><div><span>Suitability</span><strong>${Number(s.suitability_score).toFixed(2)}/100</strong></div>
+      <div><span>Class</span><strong>${escapeHTML(s.suitability_class)}</strong></div>
+      <div><span>Distance from centre</span><strong>${s.distance.toFixed(2)} km</strong></div>
+      <div><span>Road distance</span><strong>${Number(s.road_distance_m).toFixed(0)} m</strong></div>
+      <div><span>Charger gap</span><strong>${(Number(s.charger_distance_m)/1000).toFixed(2)} km</strong></div><a class="ev-details-link" href="${detailUrl(s.station_id)}">View details →</a>
+      <button type="button" class="ev-compare-btn" data-compare-id="${escapeHTML(s.station_id)}">Compare</button></div></article>`).join('');
+    tableWrap.hidden = false;
+  }
+  cards.addEventListener('click', event => {
+    const compareButton = event.target.closest('.ev-compare-btn');
+    if (!compareButton) return;
+
+    const id = compareButton.dataset.compareId;
+    const station = window.evCurrentStations?.find(s => String(s.station_id) === String(id));
+    if (!station) return;
+
+    if (selectedForCompare.has(String(id))) {
+      selectedForCompare.delete(String(id));
+      compareButton.classList.remove('selected');
+      compareButton.textContent = 'Compare';
+    } else {
+      if (selectedForCompare.size >= 3) {
+        compareStatus.textContent = 'You can compare a maximum of 3 stations.';
+        comparePanel.hidden = false;
+        return;
+      }
+      selectedForCompare.set(String(id), station);
+      compareButton.classList.add('selected');
+      compareButton.textContent = 'Selected ✓';
+    }
+    renderComparison();
+  });
+
+  button.addEventListener('click', async () => {
+    const query = queryInput.value.trim();
+    if (!query) { statusBox.textContent = 'Please enter an area name.'; queryInput.focus(); return; }
+    button.disabled = true; button.textContent = 'Searching...';
+    tableWrap.hidden = true; tbody.innerHTML = ''; cards.innerHTML = '';
+    selectedForCompare.clear(); renderComparison();
+    try {
+      statusBox.textContent = 'Finding the area and comparing nearby stations...';
+      const [centre, allStations] = await Promise.all([geocode(query), getStations()]);
+      const radius = Number(radiusInput.value);
+      const found = allStations.map(s => ({...s, distance:distanceKm(centre.lat,centre.lon,Number(s.latitude),Number(s.longitude))}))
+        .filter(s => s.distance <= radius)
+        .sort((a,b) => Number(b.suitability_score)-Number(a.suitability_score));
+      if (!found.length) { statusBox.textContent = `No candidate stations found within ${radius} km of ${centre.label}. Try a larger radius.`; return; }
+      renderResults(found);
+      statusBox.textContent = `${found.length} candidate station(s) within ${radius} km of ${centre.label}, ranked by suitability score.`;
+    } catch (error) { statusBox.textContent = error.message || 'Unexpected error.'; }
+    finally { button.disabled = false; button.textContent = 'Search area'; }
+  });
+  queryInput.addEventListener('keydown', e => { if (e.key === 'Enter') button.click(); });
+
+  const mapButton = document.getElementById('ev-map-load');
+  mapButton.addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.className = 'ev-map'; frame.title = 'Oman suitability map';
+    frame.loading = 'lazy'; frame.referrerPolicy = 'no-referrer';
+    frame.src = "{% static 'maps/oman_suitability.html' %}";
+    document.getElementById('ev-map-shell').replaceChildren(frame);
+  }, {once:true});
+})();
+</script>
+{% endblock %}
